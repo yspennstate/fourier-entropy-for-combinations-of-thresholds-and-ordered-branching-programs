@@ -32,7 +32,7 @@ We prove that a Boolean function computed by an ordered read-once branching prog
 \section{Introduction}
 The squared Walsh coefficients of a Boolean function $f\colon\{-1,1\}^n\to\{-1,1\}$ on the uniform cube form a probability law on sets of coordinates. The Fourier entropy--influence conjecture of Friedgut and Kalai~\cite{FK} asks whether the entropy $H(f)$ of this law, in bits, is at most an absolute constant times its mean set size $I(f)$. We give bounds for ordered read-once branching programs in terms of their width and for Boolean combinations of polynomial thresholds in terms of their degrees and variable occurrences. The general conjecture remains open.
 
-O'Donnell, Wright and Zhou~\cite[Theorems~1 and~3]{OWZ} establish the conjecture for symmetric functions and read-once decision trees. In their tree model the two subtrees at each query depend on disjoint coordinate sets. O'Donnell and Tan~\cite{OT} proved a composition theorem for the conjecture, Shalev~\cite{Shalev} proved it for functions of exponentially small influence and for functions of linear entropy, Potapov~\cite{Pot} proved the bound with constant $4$ for plateaued functions, and Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS} proved a slightly weaker form of the conjecture, with an extra factor $\log I(f)$. Fourier coefficients of read-once branching programs were bounded level by level by Reingold, Steinke and Vadhan~\cite{RSV} for regular programs and by Chattopadhyay, Hatami, Reingold and Tal~\cite{CHRT}, in the study of pseudorandom generators. In an ordered branching program many states can query the same variable, and their continuations can use all the same remaining inputs. For a selector of $t$ bits with arbitrary branches on shared data, Shmalo~\cite[Section~8.2]{Threshold} bounds the entropy by the mean branch entropy plus $2t$. This term can be large even when the selector has small influence. We use two independent copies of the martingale of conditional means to bound the entropy of the last input in a spectral set. The gain when the copies reach the same state makes the bound depend on the distribution of pivotal states.
+O'Donnell, Wright and Zhou~\cite[Theorems~1 and~3]{OWZ} establish the conjecture for symmetric functions and read-once decision trees. In their tree model the two subtrees at each query depend on disjoint coordinate sets. O'Donnell and Tan~\cite{OT} proved a composition theorem for the conjecture, Shalev~\cite{Shalev} proved it for functions of exponentially small influence and for functions of linear entropy, Potapov~\cite{Pot} proved the bound with constant $4$ for plateaued functions, and Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS} proved a slightly weaker form of the conjecture, with an extra factor $\log I(f)$. Wan, Wright and Wu~\cite{WWW} read the conjecture as a statement about communication protocols and prove $H(f)\le 9k\,I(f)$ for read-$k$ decision trees and $H(f)\le 12d\,I(f)$ for decision trees of expected depth $d$ when $I(f)\ge1$. Han~\cite{Han} bounds $H(f)$ by $O\bigl(I(f)+\sum_k I_k(f)\log(1/I_k(f))\bigr)$. Gonz\'alez, MacManus and Pereyra~\cite{GMP} verify the conjecture for further classes through an inequality comparing the entropy of $f$ with those of its restrictions at one coordinate, and Paraashar and Saurabh~\cite{PS} bound the entropy by the logarithm of the spectral norm of a pointwise approximant. Han asked whether every Boolean function has a coordinate at which a certain ratio of Fourier weights is bounded, which would imply the conjecture; Shmalo~\cite{ShHan} shows that the answer is negative, and~\cite{ShGood} studies the coordinates whose conditional spectral entropy is small compared with their influence. Fourier coefficients of read-once branching programs were bounded level by level by Reingold, Steinke and Vadhan~\cite{RSV} for regular programs and by Chattopadhyay, Hatami, Reingold and Tal~\cite{CHRT}, in the study of pseudorandom generators. In an ordered branching program many states can query the same variable, and their continuations can use all the same remaining inputs. For a selector of $t$ bits with arbitrary branches on shared data, Shmalo~\cite[Section~8.2]{Threshold} bounds the entropy by the mean branch entropy plus $2t$. This term can be large even when the selector has small influence. We use two independent copies of the martingale of conditional means to bound the entropy of the last input in a spectral set. The gain when the copies reach the same state makes the bound depend on the distribution of pivotal states.
 
 Throughout, signs are independent and uniform unless otherwise specified, and $\log$ has base two. Write $I_i(f)$ for the probability that flipping input $i$ changes $f$, an event denoted by $E_i$. Then $I(f)=\sum_i I_i(f)$. An ordered read-once branching program starts at a fixed state $Z_0$ and reads $X_1,\ldots,X_t$ in that order, with $Z_i=T_i(Z_{i-1},X_i)$ for deterministic maps $T_i$. Its width is the largest number of reachable states at any layer. The output is a sign attached to the final state.
 
@@ -69,7 +69,7 @@ A Boolean function is \emph{unate} if it becomes increasing after reversing some
 \end{equation}
 at every fixing of the remaining signs. Every affine threshold is regular by orienting the weights to be nonnegative and sorting by decreasing magnitude. Either fixed convention at zero works.
 
-Shmalo~\cite[Theorems~A and~B]{Threshold} gives a factor below $8.937$ for one regular function and $11.238+\tfrac{17}{5}\log m$ for Boolean combinations of $m$ regular functions on common inputs. Shmalo~\cite[Theorems~1 and~4]{Regular} improves these factors to $6.9103$ and $8.9083+\tfrac{17}{5}\log m$, respectively. The latter bound already covers the affine case with unrelated weight orders. We include a separate argument for regular functions to explain the passage to polynomial thresholds. The examples in \cref{Proposition:separation} show that both programs of width four and quadratic thresholds with two occurrences per variable can require arbitrarily many regular constituents.
+Shmalo~\cite[Theorems~A and~B]{Threshold} gives a factor below $8.937$ for one regular function and $11.238+\tfrac{17}{5}\log m$ for Boolean combinations of $m$ regular functions on common inputs. Shmalo~\cite[Theorems~1 and~4]{Regular} improves these factors to $6.9103$ and $8.9083+\tfrac{17}{5}\log m$, respectively. Uyar~\cite{Uyar} bounds the variance-corrected entropy of a regular function, in particular of every weighted threshold, by $35/4$ times the spectral influence minus the variance, answering the question in \cite[Section~9.2]{Threshold}. The latter bound already covers the affine case with unrelated weight orders. We include a separate argument for regular functions to explain the passage to polynomial thresholds. The examples in \cref{Proposition:separation} show that both programs of width four and quadratic thresholds with two occurrences per variable can require arbitrarily many regular constituents.
 
 A list of distinct coordinates is \emph{admissible} for $f$ if, whenever $i$ precedes $j$ in the list, no restriction fixing all other coordinates gives $x_j$ or $-x_j$. For a unate function, having an admissible list of all coordinates is equivalent to regularity. Indeed, input reversals preserve the excluded pair of projections. In an increasing orientation, the negative projection is impossible, and failure of \eqref{eq:order} forces the positive projection on the entire two-dimensional face by monotonicity. Conversely, that projection violates \eqref{eq:order}. The width parameter in \cite[Section~4.4]{Threshold} counts lists satisfying \eqref{eq:order} in a common increasing orientation of a unate function, whereas program width counts states and even two states suffice to compute the non-unate function $x_1x_2$ by keeping the running product.
 
@@ -713,7 +713,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the Fourier entropy--influence conjecture of Friedgut and Kalai was taken, and directed the work of the agents.
-Results known before this work are those of Friedgut and Kalai~\cite{FK}, O'Donnell, Wright and Zhou~\cite{OWZ}, Keller, Mossel and Schlank~\cite{KMS}, Chakraborty and coauthors~\cite{CKKLS}, O'Donnell and Tan~\cite{OT}, Shalev~\cite{Shalev}, Potapov~\cite{Pot}, Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS}, Reingold, Steinke and Vadhan~\cite{RSV}, Chattopadhyay, Hatami, Reingold and Tal~\cite{CHRT} and Shmalo~\cite{Threshold,Regular}, as cited. The bounds for ordered branching programs and polynomial thresholds with bounded occurrences, the separation from combinations of regular functions, the transfer estimates for arbitrary terminal functions, the sharp asymptotic for the terminal surcharge and their proofs are new. Over a hundred AI
+Results known before this work are those of Friedgut and Kalai~\cite{FK}, O'Donnell, Wright and Zhou~\cite{OWZ}, Keller, Mossel and Schlank~\cite{KMS}, Chakraborty and coauthors~\cite{CKKLS}, O'Donnell and Tan~\cite{OT}, Shalev~\cite{Shalev}, Potapov~\cite{Pot}, Wan, Wright and Wu~\cite{WWW}, Han~\cite{Han}, Gonz\'alez, MacManus and Pereyra~\cite{GMP}, Paraashar and Saurabh~\cite{PS}, Uyar~\cite{Uyar}, Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS}, Reingold, Steinke and Vadhan~\cite{RSV}, Chattopadhyay, Hatami, Reingold and Tal~\cite{CHRT} and Shmalo~\cite{Threshold,Regular,ShHan,ShGood}, as cited. The bounds for ordered branching programs and polynomial thresholds with bounded occurrences, the separation from combinations of regular functions, the transfer estimates for arbitrary terminal functions, the sharp asymptotic for the terminal surcharge and their proofs are new. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -736,6 +736,12 @@ LATIN 2018, Lecture Notes in Comput. Sci. \textbf{10807} (2018), 275--289.
 Proc. Amer. Math. Soc. \textbf{124} (1996), 2993--3002.
 \url{https://doi.org/10.1090/S0002-9939-96-03732-X}
 
+\bibitem[GMP]{GMP} M.~J.~Gonz\'alez, P.~MacManus and M.~C.~Pereyra,
+\emph{Further evidence towards the Fourier entropy-influence conjecture}, arXiv:2606.00246 (2026).
+
+\bibitem[Ha]{Han} X.~Han, \emph{A new bound for the Fourier-entropy-influence conjecture},
+Combinatorica \textbf{45} (2025), article 4. \url{https://doi.org/10.1007/s00493-024-00133-z}
+
 \bibitem[KKLMS]{KKLMS} E.~Kelman, G.~Kindler, N.~Lifshitz, D.~Minzer and M.~Safra, \emph{Towards a proof of the Fourier-entropy conjecture?}, arXiv:1911.10579.
 
 \bibitem[KMS]{KMS} N.~Keller, E.~Mossel and T.~Schlank,
@@ -755,6 +761,8 @@ Revised edition, arXiv:2105.10386 (2021).
 ICALP 2011, Lecture Notes in Comput. Sci. \textbf{6755} (2011), 330--341.
 \url{https://doi.org/10.1007/978-3-642-22006-7_28}
 
+\bibitem[PS]{PS} M.~Paraashar and N.~Saurabh, \emph{Fourier entropy bounds via approximations}, arXiv:2611.06451 (2026).
+
 \bibitem[Po]{Pot} V.~N.~Potapov, \emph{On the Fourier entropy-influence conjecture for Boolean plateaued functions}, arXiv:2609.21563.
 
 \bibitem[RSV]{RSV} O.~Reingold, T.~Steinke and S.~Vadhan, \emph{Pseudorandomness for regular branching programs via Fourier analysis}, in Approximation, Randomization, and Combinatorial Optimization (RANDOM 2013), Lecture Notes in Comput. Sci. 8096, Springer, 2013, 655--670. \url{https://doi.org/10.1007/978-3-642-40328-6_45}.
@@ -768,7 +776,21 @@ arXiv:2610.16069 (2026). \url{https://doi.org/10.5281/zenodo.24440330}
 \url{https://doi.org/10.5281/zenodo.24880465},
 version~2, \url{https://doi.org/10.5281/zenodo.24881231}.
 
+\bibitem[S3]{ShHan} Y.~Shmalo,
+\emph{Read-once formulas and a question of Han on the Fourier entropy-influence conjecture}, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24064348}
+
+\bibitem[S4]{ShGood} Y.~Shmalo,
+\emph{Good coordinates in the Fourier entropy-influence conjecture}, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.24125398}
+
 \bibitem[Sh]{Shalev} G.~Shalev, \emph{On the Fourier entropy influence conjecture for extremal classes}, arXiv:1806.03646.
+
+\bibitem[U]{Uyar} A.~Uyar, \emph{Fourier entropy and influence on product spaces: weighted thresholds, transfer, and spectral-superset counterexamples}, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25126903}
+
+\bibitem[WWW]{WWW} A.~Wan, J.~Wright and C.~Wu, \emph{Decision trees, protocols and the entropy-influence conjecture},
+in Proc. 5th Conference on Innovations in Theoretical Computer Science (ITCS 2014), ACM, 2014, 67--80.
+\url{https://doi.org/10.1145/2554797.2554806} (arXiv:1312.3003).
 
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
