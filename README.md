@@ -8,4 +8,4 @@ We prove that a Boolean combination of m arbitrary affine thresholds on the same
 
 Paper: [fourier-entropy-for-combinations-of-thresholds-and-ordered-branching-programs.pdf](fourier-entropy-for-combinations-of-thresholds-and-ordered-branching-programs.pdf)
 
-DOI: [10.5281/zenodo.25154141](https://doi.org/10.5281/zenodo.25154141)
+DOI: [10.5281/zenodo.25154140](https://doi.org/10.5281/zenodo.25154140)
